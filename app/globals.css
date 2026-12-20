@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens for the bright glass theme. Defined once here and used
+ * through Tailwind utilities (bg-background, bg-surface, text-text,
+ * text-muted, border-border, bg-primary, bg-primary-soft, text-fair,
+ * text-bit-high, text-above-normal, shadow-card, shadow-button).
+ */
+@theme {
+  --color-background: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-primary: #13ad7a;
+  --color-primary-soft: #e7f6ef;
+  --color-text: #0f172a;
+  --color-muted: #64748b;
+  --color-border: #e5e7eb;
+  --color-fair: #16a34a;
+  --color-bit-high: #d97706;
+  --color-above-normal: #dc2626;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: var(--font-nunito), var(--font-inter), ui-sans-serif, sans-serif;
+  --radius-card: 16px;
+
+  --shadow-card: 0 8px 32px -8px rgb(31 38 135 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(255 255 255 / 0.2);
+  --shadow-card-hover: 0 16px 40px -12px rgb(31 38 135 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(255 255 255 / 0.25);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 6px 16px -6px rgb(19 173 122 / 0.55);
+}
+
+/*
+ * The bright theme is the only theme: color-scheme pins form controls,
+ * scrollbars and the default canvas to light even when the OS prefers
+ * dark mode.
+ */
+html {
+  color-scheme: light;
+}
+
+/* Soft color glows behind the glass plates. */
+body {
+  background:
+    radial-gradient(800px 500px at 0% 0%, #b8f0d6 0%, transparent 60%),
+    radial-gradient(700px 500px at 100% 10%, #c7dbff 0%, transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, #ddd3ff 0%, transparent 60%),
+    linear-gradient(180deg, #f2f7f5 0%, #eef2f8 100%);
+  background-attachment: fixed;
+  color: var(--color-text);
+}
+
+/* Visible focus for keyboard users, on every interactive element. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Frosted glass plate: semi-transparent, blurs what is behind it. */
+@utility glass {
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.65),
+    rgb(255 255 255 / 0.35)
+  );
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.6);
+}
+
+/* Glossy primary button: soft gradient, highlight line, green glow. */
+@utility gloss-primary {
+  background: linear-gradient(180deg, #2cc495 0%, #13ad7a 55%, #0f9a6c 100%);
+  box-shadow: var(--shadow-button);
+}
